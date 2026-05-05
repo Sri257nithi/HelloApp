@@ -1,24 +1,22 @@
 package com.example;
 
-public class App {
+public class App{
 
     public static void main(String[] args) {
+        System.out.println("Hello World!");
 
         if (args.length == 0) {
             System.out.println("Hello, World!");
             return;
         }
         StringBuilder nameBuilder = new StringBuilder();
-        boolean first = true;
 
         for (String name : args) {
-            if (!first) {
-                nameBuilder.append(", ");
-            }
-            nameBuilder.append(name);
-            first = false;
+            nameBuilder.append(name).append(", ");
         }
 
-        System.out.println("Hello, " + nameBuilder.toString() + "!");
+        String finalNames = nameBuilder.substring(0, nameBuilder.length() - 2);
+
+        System.out.println("Hello, " + finalNames + "!");
     }
 }
